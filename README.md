@@ -1,0 +1,84 @@
+# Erdős Problem #872 — Unconditional Lean 4 Disproof of Part (i)
+
+An independent, elementary proof and **100% unconditional Lean 4 + Mathlib (`v4.34.1`) formalization** that the minimax length $L(n)$ of the Erdős primitive-set saturation game on $\{2, \dots, n\}$ (Prolonger moving first) satisfies
+$$L(n) = o(n).$$
+
+This directly refutes **Erdős Problem #872, Part (i)** (`FormalConjectures.Erdos872.erdos_872.parts.i`) and immediately implies **Part (ii)** (`FormalConjectures.Erdos872.erdos_872.parts.ii`).
+
+## Priority Attribution
+
+The first announced proof that $L(n) = o(n)$ is due to **Om Buddhdev** (`sensho.xyz`, July 2026), via a quotient-cone recursion theorem whose Lean 4 formalization left an analytic density lemma as an unformalized input hypothesis.
+
+Our contribution is:
+- an **independent, elementary multi-scale rough-fiber proof** of $L(n) = o(n)$, and
+- a **100% unconditional Lean 4 formalization**, including an integral-free proof of the required Mertens and multi-scale density bounds directly inside Lean (`[propext, Classical.choice, Quot.sound]` only).
+
+## Main Theorems
+
+In [`Erdos872/MainProof.lean`](Erdos872/MainProof.lean):
+
+```lean
+theorem erdos_872_o_n :
+    ∀ ε > (0 : ℝ), ∀ᶠ n in Filter.atTop, (L n : ℝ) < ε * (n : ℝ)
+
+theorem erdos_872_parts_i_disproof :
+    ¬ (∃ ε > (0 : ℝ), ∀ᶠ n in Filter.atTop, (L n : ℝ) ≥ ε * (n : ℝ))
+
+theorem erdos_872_parts_ii :
+    ¬ ∀ ε > (0 : ℝ), ∀ᶠ n in Filter.atTop, (L n : ℝ) ≥ (1 - ε) * (n : ℝ) / 2
+
+lemma L_two : L 2 = 1
+```
+
+## Repository Structure
+
+| File | Lines | Description |
+| --- | ---: | --- |
+| `Erdos872.lean` | 5 | Root module importing all submodules |
+| `Erdos872/Statement.lean` | 103 | Exact game definitions (`IsPrimitive`, `GamePos`, `legalMoves`, `applyMove`, `startPos`, `gameValueAux`, `gameLength`, `L`) copied verbatim from `google-deepmind/formal-conjectures` |
+| `Erdos872/GameEngine.lean` | 737 | Strategy upper-bound bridge (`L_le_of_strategy`), `Fiber`, `priorityStrategy`, `phase_majorization` |
+| `Erdos872/RoughFibers.lean` | 742 | `smoothPart`, `roughPart`, `nextPrime`, `oddPart`, dyadic chain bound, disjoint `multiScaleFibers`, `scaleFiber` |
+| `Erdos872/DensityLemma.lean` | 1,734 | Elementary integral-free Mertens lower bound, vanishing prime Euler product, periodic coprime counting, smooth-part Markov tail, `single_scale_step`, `exists_multiscale_cover` |
+| `Erdos872/MainProof.lean` | 1,248 | Bottom-up specs, top-down nested hierarchy, parent-child weight decay, 4-bucket bound, `erdos_872_o_n`, `erdos_872_parts_i_disproof`, `erdos_872_parts_ii`, `L_two` |
+| `reference_872.lean` | 215 | Verbatim snapshot of `FormalConjectures/ErdosProblems/872.lean` |
+| `REPORT.md` | — | Readable mathematical exposition, correspondence table, and limitations |
+
+Total formalization: **4,569 lines** of Lean 4, **0 `sorry`**, **0 custom axioms**, **0 `native_decide`**, **0 warnings**.
+
+## Verification
+
+### 1. Local build & axiom audit
+
+Requires `elan` / Lean `leanprover/lean4:v4.34.1`:
+
+```bash
+lake exe cache get
+lake build
+lake env lean --stdin << 'EOF'
+import Erdos872
+#print axioms Erdos872.erdos_872_o_n
+#print axioms Erdos872.erdos_872_parts_i_disproof
+#print axioms Erdos872.erdos_872_parts_ii
+#print axioms Erdos872.L_two
+EOF
+```
+
+Observed output:
+- `Build completed successfully (8930 jobs).` (0 errors, 0 warnings)
+- All 4 theorems depend only on `[propext, Classical.choice, Quot.sound]`.
+- Hygiene grep for `sorry`, `admit`, `axiom`, `opaque`, `partial`, `unsafe`, `implemented_by`, `extern`, `native_decide`, `set_option` returns **0 code hits** (only the docstring note in `Erdos872/MainProof.lean`).
+
+### 2. Direct replay against upstream `google-deepmind/formal-conjectures`
+
+Verified directly against `https://github.com/google-deepmind/formal-conjectures` at commit `daa7111b30e488af33b96f5d0b11922a2a83d446` (`FormalConjectures/ErdosProblems/872.lean`, byte-for-byte identical to `reference_872.lean`):
+
+- Copied `GameEngine.lean`, `RoughFibers.lean`, `DensityLemma.lean`, and `MainProof.lean` into a temporary checkout of `formal-conjectures` with **only the import line** changed from `import Erdos872.Statement` to `import FormalConjectures.ErdosProblems.«872»`.
+- Checked all three target types directly against upstream `Erdos872.L`:
+  - `upstream_o_n` → `[propext, Classical.choice, Quot.sound]`
+  - `upstream_disproof_parts_i` → `[propext, Classical.choice, Quot.sound]`
+  - `upstream_proof_parts_ii` → `[propext, Classical.choice, Quot.sound]`
+- Result: `Build completed successfully (9224 jobs).` (exit code 0, zero code changes needed).
+
+## AI Assistance & Review Disclosure
+
+This proof and Lean 4 formalization were developed with AI assistance and verified mechanically by the Lean 4.34.1 kernel using only the standard axioms `[propext, Classical.choice, Quot.sound]`. Independent human mathematical review of the exposition and proof structure has not yet been performed and is warmly welcomed.
