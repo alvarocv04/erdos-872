@@ -5,13 +5,12 @@ $$L(n) = o(n).$$
 
 This directly refutes **Erdős Problem #872, Part (i)** (`FormalConjectures.Erdos872.erdos_872.parts.i`) and immediately implies **Part (ii)** (`FormalConjectures.Erdos872.erdos_872.parts.ii`).
 
-## Priority Attribution
+## Priority Attribution & Related Formalizations
 
-The first announced proof that $L(n) = o(n)$ is due to **Om Buddhdev** (`sensho.xyz`, July 2026), via a quotient-cone recursion theorem whose Lean 4 formalization left an analytic density lemma as an unformalized input hypothesis.
+- **Om Buddhdev** (`sensho.xyz`) first announced the proof that $L(n) = o(n)$ in July 2026 (originally with a Lean 4 formalization that took an analytic density lemma as an input hypothesis), and subsequently published a full unconditional, Palomar-registered Lean 4 formalization with stronger quantitative polylogarithmic upper bounds (`L_log_power`) and lower bounds in [`google-deepmind/formal-conjectures` PR #10817](https://github.com/google-deepmind/formal-conjectures/pull/10817) ([`PALOMAR-2026-12-19-000072`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000072&version=1), December 19, 2026).
+- **Mira Leung** also published an unconditional inline Lean 4 formalization of the disproof of `erdos_872.parts.i` in [`google-deepmind/formal-conjectures` PR #8872](https://github.com/google-deepmind/formal-conjectures/pull/8872) (December 2026).
 
-Our contribution is:
-- an **independent, elementary multi-scale rough-fiber proof** of $L(n) = o(n)$, and
-- a **100% unconditional Lean 4 formalization**, including an integral-free proof of the required Mertens and multi-scale density bounds directly inside Lean (`[propext, Classical.choice, Quot.sound]` only).
+Our contribution is an **independent, elementary multi-scale rough-fiber proof** of $L(n) = o(n)$ and a **self-contained, 100% unconditional Lean 4.34.1 formalization** (4,569 lines, integral-free analytic density lemma, memoryless priority strategy, zero `sorry`, `[propext, Classical.choice, Quot.sound]` only), verified directly against `google-deepmind/formal-conjectures` commit `daa7111`.
 
 ## Main Theorems
 

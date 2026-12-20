@@ -13,13 +13,14 @@ which directly refutes Part (i) and immediately implies Part (ii) (taking $\vare
 
 ---
 
-## 2. Priority Attribution
+## 2. Priority Attribution & Related Formalizations
 
-The first announced proof that $L(n) = o(n)$ is due to **Om Buddhdev** (`sensho.xyz`, July 2026), via a quotient-cone recursion theorem whose Lean 4 formalization left an analytic density lemma as an input hypothesis.
+- **Om Buddhdev** (`sensho.xyz`) first announced the proof that $L(n) = o(n)$ in July 2026 (initially via a quotient-cone recursion theorem whose Lean 4 formalization left an analytic density lemma as an input hypothesis), and subsequently published a full unconditional, Palomar-registered Lean 4 formalization with stronger quantitative polylogarithmic upper bounds (`L_log_power`) and lower bounds in [`google-deepmind/formal-conjectures` PR #10817](https://github.com/google-deepmind/formal-conjectures/pull/10817) ([`PALOMAR-2026-12-19-000072`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000072&version=1), December 19, 2026).
+- **Mira Leung** also published an unconditional inline Lean 4 formalization of `erdos_872.parts.i` in [`google-deepmind/formal-conjectures` PR #8872](https://github.com/google-deepmind/formal-conjectures/pull/8872) (December 2026).
 
 The contribution of this repository is:
-1. An **independent, elementary multi-scale rough-fiber proof** of $L(n) = o(n)$.
-2. A **100% unconditional Lean 4 formalization**, including a self-contained, integral-free proof of the required analytic density lemma directly inside Lean (`[propext, Classical.choice, Quot.sound]` only, zero `sorry`, zero custom axioms, zero `native_decide`).
+1. An **independent, elementary multi-scale rough-fiber proof** of $L(n) = o(n)$ using a memoryless priority strategy.
+2. A **self-contained, 100% unconditional Lean 4 formalization** (4,569 lines), including an integral-free proof of the required analytic density lemma directly inside Lean (`[propext, Classical.choice, Quot.sound]` only, zero `sorry`, zero custom axioms, zero `native_decide`).
 
 ---
 
@@ -125,5 +126,5 @@ Given $\varepsilon > 0$:
 ## 5. Scope and Limitations
 
 - **Non-effective bounds:** The threshold $N_0(\varepsilon)$ produced by `exists_multiscale_cover` and `build_specs` is tower-type (iterated primorials and squares at each scale and depth). The proof establishes $L(n) = o(n)$ with no claim of an optimal quantitative rate.
-- **Prior announcement:** Om Buddhdev (`sensho.xyz`) announced $L(n) = o(n)$ in July 2026 before this independent proof was constructed.
+- **Prior announcement & concurrent formalizations:** Om Buddhdev (`sensho.xyz`) announced $L(n) = o(n)$ in July 2026 and later published a Palomar-registered unconditional Lean 4 formalization with stronger quantitative polylogarithmic bounds (`google-deepmind/formal-conjectures` PR #10817, `PALOMAR-2026-12-19-000072`, December 19, 2026). Mira Leung also posted an unconditional inline Lean 4 formalization (`google-deepmind/formal-conjectures` PR #8872, December 2026). Our work is an independent, qualitative elementary proof and formalization.
 - **Review status:** Machine-checked by the Lean 4 kernel (`leanprover/lean4:v4.34.1`) with only standard axioms `[propext, Classical.choice, Quot.sound]`; independent human mathematical review of the exposition is welcome.
