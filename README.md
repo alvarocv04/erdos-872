@@ -5,12 +5,18 @@ $$L(n) = o(n).$$
 
 This directly refutes **Erdős Problem #872, Part (i)** (`FormalConjectures.Erdos872.erdos_872.parts.i`) and immediately implies **Part (ii)** (`FormalConjectures.Erdos872.erdos_872.parts.ii`).
 
+> Public review on Erdős Problem a Day: [`https://erdosproblemaday.com/submission/nuzr38`](https://erdosproblemaday.com/submission/nuzr38) (verdict: **`VERIFIED`** — rebuilt 8,930 jobs, bridged verbatim to `Formal Conjectures`, passed 2 tamper tests).
+
 ## Priority Attribution & Related Formalizations
 
 - **Om Buddhdev** (`sensho.xyz`) first announced the proof that $L(n) = o(n)$ in July 2026 (originally with a Lean 4 formalization that took an analytic density lemma as an input hypothesis), and subsequently published a full unconditional, Palomar-registered Lean 4 formalization with stronger quantitative polylogarithmic upper bounds (`L_log_power`) and lower bounds in [`google-deepmind/formal-conjectures` PR #10817](https://github.com/google-deepmind/formal-conjectures/pull/10817) ([`PALOMAR-2026-12-19-000072`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000072&version=1), December 19, 2026).
 - **Mira Leung** also published an unconditional inline Lean 4 formalization of the disproof of `erdos_872.parts.i` in [`google-deepmind/formal-conjectures` PR #8872](https://github.com/google-deepmind/formal-conjectures/pull/8872) (December 2026).
 
 Our contribution is an **independent, elementary multi-scale rough-fiber proof** of $L(n) = o(n)$ and a **self-contained, 100% unconditional Lean 4.34.1 formalization** (4,569 lines, integral-free analytic density lemma, memoryless priority strategy, zero `sorry`, `[propext, Classical.choice, Quot.sound]` only), verified directly against `google-deepmind/formal-conjectures` commit `daa7111`.
+
+**What our rough-fiber route offers compared to PRs #8872 and #10817:**
+- It cleanly **decouples the game-theoretic reduction from the analytic density step**: `GameEngine.lean` + `RoughFibers.lean` reduce $L(n) = o(n)$ purely to a finite multi-scale cover (`exists_multiscale_cover`), while `DensityLemma.lean` supplies a self-contained, integral-free elementary Mertens lower bound and smooth-part Markov tail with no external analytic dependencies.
+- We do **not** claim stronger asymptotic rates than PR #10817 (`L_log_power` in Om Buddhdev's Palomar-registered proof gives sharper quantitative polylogarithmic bounds).
 
 ## Main Theorems
 
